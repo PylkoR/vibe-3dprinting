@@ -1,4 +1,4 @@
-"""uv run new <nazwa> - tworzy nowy skrypt modelu z szablonu."""
+"""``uv run new <name>``: create a new model script from the template."""
 
 import argparse
 import shutil
@@ -8,13 +8,14 @@ from printlab.config import ROOT
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Nowy model z szablonu")
-    parser.add_argument("name", help="nazwa modelu, np. uchwyt_kabla")
+    """Command line entry point."""
+    parser = argparse.ArgumentParser(description="New model from the template")
+    parser.add_argument("name", help="model name, e.g. cable_holder")
     name = parser.parse_args().name.removesuffix(".py")
 
-    target = ROOT / "cad_models" / f"{name}.py"
+    target = ROOT / "results" / "cad_scripts" / f"{name}.py"
     if target.exists():
-        sys.exit(f"Plik już istnieje: {target}")
-    target.parent.mkdir(exist_ok=True)
-    shutil.copyfile(ROOT / "templates" / "model_template.py", target)
+        sys.exit(f"File already exists: {target}")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / "src" / "templates" / "model_template.py", target)
     print(target.relative_to(ROOT).as_posix())

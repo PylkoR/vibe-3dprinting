@@ -1,4 +1,4 @@
-# Jedyne miejsce z parametrami sprzętu. Wymiary w mm.
+# The only place with hardware parameters. Dimensions in mm.
 printer:
   name: Creality Ender 3 S1
   build_volume: {x: 220, y: 220, z: 270}
@@ -12,14 +12,14 @@ filament:
 print:
   layer_height: 0.2
 
-# Reguły projektowe
+# Design rules
 design:
-  min_wall: 1.2          # 3 ścieżki dyszy 0.4
-  max_overhang_deg: 45   # od pionu, bez podpór
+  min_wall: 1.2          # 3 lines of a 0.4 nozzle
+  max_overhang_deg: 45   # from vertical, without supports
 
-# Luzy na stronę (na promień). Wartości startowe, skalibruj po wydruku testowym.
+# Clearances per side (radial). Starting values, calibrate with a test print.
 clearance:
-  press: 0.1             # wcisk
-  sliding: 0.2           # przesuwne
-  loose: 0.35            # luźne
-  hole_extra_diameter: 0.2  # dodawane do średnicy otworów (drukują się za małe)
+  press: 0.1             # press fit
+  sliding: 0.2           # sliding fit
+  loose: 0.35            # loose fit
+  hole_extra_diameter: 0.2  # added to hole diameters (holes print undersized)

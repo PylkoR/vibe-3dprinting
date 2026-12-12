@@ -4,30 +4,25 @@ __pycache__/
 *.py[cod]
 dist/
 
-# Twoje modele, ich skrypty i wszystko, co z nich powstaje
-# (w repo zostaje tylko pusta struktura katalogów)
-cad_models/*
-stl_files/*
-g_code/*
-photos/*
-previews/*
-!cad_models/.gitkeep
-!stl_files/.gitkeep
-!g_code/.gitkeep
-!photos/.gitkeep
-!previews/.gitkeep
+# Your photos, models and everything generated from them
+# (the repo keeps only the empty directory structure)
+input/*
+!input/.gitkeep
+results/**
+!results/**/
+!results/**/.gitkeep
 
-# Pliki 3D i g-code zapisane poza powyższymi katalogami
+# 3D files and g-code saved outside the directories above
 *.stl
 *.step
 *.stp
 *.3mf
 *.gcode
 
-# CQ-editor (ponad 200 MB, limit GitHuba to 100 MB na plik)
+# CQ-editor (over 200 MB, GitHub's limit is 100 MB per file)
 CQ-editor*.exe
 
-# Lokalne ustawienia i śmieci
+# Local settings and clutter
 .claude/settings.local.json
 .vscode/
 .idea/

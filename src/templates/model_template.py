@@ -1,17 +1,17 @@
-"""Nazwa modelu - krótki opis, do czego służy.
+"""Model name: a short description of what it is for.
 
-Orientacja druku: płaską podstawą na stole (Z = 0).
-Działa w CQ-editor i przez `uv run build`, więc importuje tylko cadquery i bibliotekę standardową.
+Print orientation: flat base on the bed (Z = 0).
+Runs in CQ-editor and via `uv run build`, so it imports only cadquery and the standard library.
 """
 
 import cadquery as cq
 
-# --- Parametry [mm] ---
+# --- Parameters [mm] ---
 LENGTH = 40.0
 WIDTH = 20.0
 THICKNESS = 4.0
 HOLE_D = 4.0
-HOLE_EXTRA = 0.2  # clearance.hole_extra_diameter z config/printer.yaml
+HOLE_EXTRA = 0.2  # clearance.hole_extra_diameter from config/printer.yaml
 HOLE_SPACING = 28.0
 
 # --- Model ---
@@ -23,8 +23,8 @@ result = (
     .pushPoints([(-HOLE_SPACING / 2, 0), (HOLE_SPACING / 2, 0)])
     .hole(HOLE_D + HOLE_EXTRA)
 )
-# Kilka osobnych części: result = {"pudelko": box, "pokrywka": lid}
+# Several separate parts: result = {"box": box, "lid": lid}
 
-if "show_object" in globals():  # tylko w CQ-editor
+if "show_object" in globals():  # CQ-editor only
     for part_name, part in (result if isinstance(result, dict) else {"model": result}).items():
         show_object(part, name=part_name)

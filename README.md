@@ -1,37 +1,51 @@
 # printlab
 
-Szablon do generowania modeli 3D do druku: opisujesz część, Claude Code pisze skrypt [CadQuery](https://cadquery.readthedocs.io/), buduje STL i sprawdza wynik.
+A template for generating 3D-printable models: you describe a part, Claude Code writes a [CadQuery](https://cadquery.readthedocs.io/) script, builds it and checks the result.
 
-## Start na nowym urządzeniu
+## Setup on a new machine
 
-Potrzebne: [git](https://git-scm.com/), [uv](https://docs.astral.sh/uv/), [Claude Code](https://claude.com/claude-code) z subskrypcją.
+You need [git](https://git-scm.com/), [uv](https://docs.astral.sh/uv/) and [Claude Code](https://claude.com/claude-code) with a subscription.
 
 ```sh
-git clone <adres-repo> 3dprint
+git clone <repo-url> 3dprint
 cd 3dprint
 uv sync
 claude
 ```
 
-`uv sync` pobiera właściwego Pythona i biblioteki. Potem po prostu opisz, czego potrzebujesz.
+`uv sync` downloads the right Python and the libraries. Then just describe what you need.
 
-Opcjonalnie do interaktywnego oglądania modeli: pobierz [CQ-editor](https://github.com/CadQuery/CQ-editor/releases), otwórz skrypt z `cad_models/` i włącz automatyczne przeładowanie w preferencjach edytora.
+Optional, for viewing models interactively: download [CQ-editor](https://github.com/CadQuery/CQ-editor/releases), open a script from `results/cad_scripts/` and enable auto-reload in the editor preferences.
 
-## Polecenia
+## Commands
 
-| Polecenie | Działanie |
+| Command | What it does |
 |---|---|
-| `uv run new <nazwa>` | nowy skrypt w `cad_models/` z szablonu |
-| `uv run build cad_models/<nazwa>.py` | STL do `stl_files/`, podgląd do `previews/`, kontrola geometrii |
+| `uv run new <name>` | new script in `results/cad_scripts/` from the template |
+| `uv run build results/cad_scripts/<name>.py` | STL to `results/stl_files/`, STEP to `results/model_files/`, dimensioned preview to `results/previews/`, geometry checks |
+| `uv run ruff check` / `uv run ruff format` | lint and format the code |
 
-## Konfiguracja
+## Directory layout
 
-Drukarka, dysza, filament i luzy: `config/printer.yaml`.
+| Directory | Contents |
+|---|---|
+| `config/` | printer and filament parameters |
+| `src/` | tool code (`printlab/`) and the model template (`templates/`) |
+| `input/` | your photos and sketches |
+| `results/` | `cad_scripts/`, `stl_files/`, `model_files/`, `previews/`, `g_code/` |
 
-## Zdjęcia i szkice
+## Manual edits in CAD
 
-Wrzuć plik do `photos/` i podaj jego nazwę w rozmowie. Dodaj wymiary z suwmiarki.
+Open the `.step` files from `results/model_files/` in FreeCAD, Fusion, SolidWorks and so on. They carry no feature history, and the next `build` overwrites them, so save a manually edited model under a different name.
 
-## Co trafia do gita
+## Configuration
 
-Tylko szablon. Modele, skrypty modeli, STL, g-code i zdjęcia są ignorowane, więc **nie mają kopii w repozytorium**. Jeśli są ważne, zabezpiecz je osobno.
+Printer, nozzle, filament and clearances: `config/printer.yaml`.
+
+## Photos and sketches
+
+Drop a file into `input/` and mention its name in the conversation. Add caliper measurements.
+
+## What goes into git
+
+Only the template. Models, model scripts, STL, g-code and photos are ignored, so **the repository holds no copy of them**. Back them up separately if they matter.

@@ -1,7 +1,7 @@
 [project]
 name = "printlab"
 version = "0.1.0"
-description = "Szablon do generowania modeli 3D (CadQuery) z pomocą Claude Code"
+description = "Template for generating 3D models (CadQuery) with Claude Code"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
@@ -16,3 +16,22 @@ build = "printlab.build:main"
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+# model scripts in results/ are git-ignored but still need checking
+respect-gitignore = false
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "D1"]
+ignore = ["D105", "D107"]
+
+[tool.ruff.lint.per-file-ignores]
+# CQ-editor injects show_object
+"results/cad_scripts/*.py" = ["F821"]
+"src/templates/*.py" = ["F821"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.7",
+]
