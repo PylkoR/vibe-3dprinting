@@ -1,0 +1,25 @@
+# Jedyne miejsce z parametrami sprzętu. Wymiary w mm.
+printer:
+  name: Creality Ender 3 S1
+  build_volume: {x: 220, y: 220, z: 270}
+
+nozzle:
+  diameter: 0.4
+
+filament:
+  material: PLA
+
+print:
+  layer_height: 0.2
+
+# Reguły projektowe
+design:
+  min_wall: 1.2          # 3 ścieżki dyszy 0.4
+  max_overhang_deg: 45   # od pionu, bez podpór
+
+# Luzy na stronę (na promień). Wartości startowe, skalibruj po wydruku testowym.
+clearance:
+  press: 0.1             # wcisk
+  sliding: 0.2           # przesuwne
+  loose: 0.35            # luźne
+  hole_extra_diameter: 0.2  # dodawane do średnicy otworów (drukują się za małe)

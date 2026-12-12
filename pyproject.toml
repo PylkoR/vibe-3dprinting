@@ -1,0 +1,18 @@
+[project]
+name = "printlab"
+version = "0.1.0"
+description = "Szablon do generowania modeli 3D (CadQuery) z pomocą Claude Code"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "cadquery>=2.5",
+    "pyyaml>=6",
+]
+
+[project.scripts]
+new = "printlab.new:main"
+build = "printlab.build:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
